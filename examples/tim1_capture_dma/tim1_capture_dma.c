@@ -101,14 +101,15 @@ int main()
 		// Must perform modulus here, in case DMA_IN->CNTR == 0.
 		int head = (samples_in_buffer - DMA_IN->CNTR) & (samples_in_buffer-1);
 
-		while( head != tail )
-		{
+		//while( head != tail )
+			
 			uint32_t time_of_event = reply_buffer[tail];
 			printf( "%d/%d %d\n", tail, head, (int)time_of_event );
 
 			// Performs modulus to loop back.
 			tail = (tail+1)&(samples_in_buffer-1);
-		}
+		
+
 
 		Delay_Ms(100);
 		funDigitalWrite( PD3, 1 );
